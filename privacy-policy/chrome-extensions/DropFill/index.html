@@ -54,7 +54,7 @@
         DropFill
       </div>
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: 24 November 2026</p>
+      <p class="updated">Last updated: 11 December 2026</p>
     </div>
   </header>
 
@@ -88,33 +88,42 @@
           <tr><td>Extracted text and data blocks</td><td><code>chrome.storage.local</code></td><td>So the panel keeps your data when you close and reopen it. Delete it any time with "Clear all".</td></tr>
           <tr><td>Source images (to select a region later)</td><td>The extension's IndexedDB</td><td>Deleted together with their group.</td></tr>
           <tr><td>Downloaded OCR language data</td><td>The extension's IndexedDB</td><td>So languages work offline. Delete them in Settings.</td></tr>
-          <tr><td>Settings (drop behaviour, separator, date/number format, OCR languages, reminder on/off)</td><td><code>chrome.storage.sync</code></td><td>Chrome syncs them between your own signed-in browsers.</td></tr>
-          <tr><td>Number of successful fills</td><td><code>chrome.storage.local</code></td><td>Only used to show an occasional donation reminder. Never sent anywhere.</td></tr>
+          <tr><td>Settings (drop behaviour, separator, date/number format, OCR languages)</td><td><code>chrome.storage.sync</code></td><td>Chrome syncs them between your own signed-in browsers.</td></tr>
+          <tr><td>Date the free trial started</td><td><code>chrome.storage.sync</code> and <code>chrome.storage.local</code></td><td>To know when the 7-day Pro trial ends.</td></tr>
+          <tr><td>Number of fills today, and in total</td><td><code>chrome.storage.local</code></td><td>To apply the Free plan's daily limit and show your own statistics. Never sent anywhere.</td></tr>
+          <tr><td>Your Pro license key (only if you enter one)</td><td><code>chrome.storage.local</code></td><td>To unlock Pro on this computer. Remove it any time in Settings.</td></tr>
         </tbody>
       </table>
       <p>Uninstalling the extension removes all of it.</p>
 
       <h2>Network requests</h2>
-      <p>DropFill makes exactly one kind of network request: when you choose a new OCR language, it downloads that
+      <p>DropFill makes two kinds of network request.</p>
+      <p><strong>OCR language data.</strong> When you choose a new OCR language, DropFill downloads that
         language's data file (for example <code>vie.traineddata.gz</code>) from the public jsDelivr CDN
         (<code>cdn.jsdelivr.net</code>, package <code>@tesseract.js-data</code>). This is a plain file download;
         <strong>no images, documents, text or personal data are sent.</strong> English is bundled with the extension
         and needs no download.</p>
+      <p><strong>License check (Pro only).</strong> If you enter a DropFill Pro license key, DropFill sends that key and
+        DropFill's product ID to Gumroad's license API (<code>api.gumroad.com</code>) to check that the subscription is
+        active: once when you enter it, then about every 12 hours. Nothing else is sent: no documents, no form data, no
+        browsing data. Users who never enter a key make no such request.</p>
       <p>DropFill contains no analytics, no tracking, no advertising and no remote code.</p>
 
       <h2>Clipboard</h2>
       <p>DropFill writes to the clipboard only when you click a data block or its copy button, or when a value could
         not be put into a field, so that you can paste it yourself. DropFill never reads your clipboard.</p>
 
-      <h2>Donations</h2>
-      <p>Donations are voluntary and handled entirely by the payment service you choose (PayPal or MoMo) in a normal
-        browser tab. DropFill does not know who donated, collects no email address and does not track clicks on donation
-        links. Donating does not unlock any feature.</p>
+      <h2>Payments</h2>
+      <p>DropFill is free to use with a daily limit of fills, with a 7-day trial of Pro. DropFill Pro (unlimited fills)
+        is a subscription sold through Gumroad, which acts as the merchant of record: the purchase, your payment details
+        and your email address are handled by Gumroad under its own
+        <a href="https://gumroad.com/privacy">privacy policy</a>. DropFill itself only receives the license key you type in.</p>
 
       <h2>Permissions</h2>
       <ul>
         <li><code>sidePanel</code> – show the DropFill panel next to the page.</li>
-        <li><code>storage</code> – keep your data blocks and settings (see the table above).</li>
+        <li><code>storage</code> – keep your data blocks, settings and plan state (see the table above).</li>
+        <li><code>alarms</code> – re-check a Pro license key about every 12 hours.</li>
         <li><code>clipboardWrite</code> – copy a data block when you click it, and copy a value DropFill could not put
           into a field so you can paste it yourself.</li>
         <li><code>scripting</code> – after installation, add the drop handler to tabs that were already open, so you do
@@ -130,7 +139,7 @@
       <p>If this policy changes, the new version will be published at the same address with a new date. For questions,
         use the contact email shown on DropFill's Chrome Web Store page.</p>
 
-      <footer>DropFill is free. Optional support: the donation page inside the extension (PayPal or MoMo).</footer>
+      <footer>DropFill: free with a daily limit · 7-day Pro trial · Pro by subscription through Gumroad.</footer>
     </div>
   </main>
 </body>
