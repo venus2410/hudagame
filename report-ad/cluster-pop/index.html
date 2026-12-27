@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report an ad: Cluster Pop</title>
+<style>
+:root{color-scheme:light dark;--bg:#F4F5FF;--card:#fff;--ink:#1B2157;--soft:#565D93;--line:#D9DCF5;--link:#2C49C8;--btn:#FFC23A;--btnink:#161C55}
+@media(prefers-color-scheme:dark){:root{--bg:#10133D;--card:#1A2060;--ink:#F1F2FF;--soft:#B7BDEB;--line:#333B8A;--link:#9DB4FF}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,system-ui,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main{max-width:680px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:30px;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:36px 0 8px}
+p,ul,ol{margin:0 0 14px}ul,ol{padding-left:22px}li{margin:0 0 6px}
+a{color:var(--link)}.when{color:var(--soft);margin-bottom:24px}
+.short{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.short :last-child{margin-bottom:0}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+.go{display:block;width:100%;margin-top:22px;font:inherit;font-weight:700;color:var(--btnink);background:var(--btn);border:0;border-radius:14px;padding:15px;cursor:pointer}
+.go.two{background:none;color:var(--link);border:1px solid var(--line);margin-top:10px}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Report an ad</h1>
+<p class="when">Cluster Pop for iPhone</p>
+<p>Did you see an ad that was offensive, misleading, or not right for the game? Tell us, and we will look into blocking it.</p>
+
+<form id="f">
+<label for="where">Where was the ad?</label>
+<select id="where">
+<option>At the bottom, while playing</option>
+<option>Full screen, between two games</option>
+<option>A video watched for an extra Undo or Hammer</option>
+<option>I am not sure</option>
+</select>
+<label for="what">What was wrong?</label>
+<select id="what">
+<option>Offensive, violent or sexual</option>
+<option>Misleading or a scam</option>
+<option>Could not be closed, or opened by itself</option>
+<option>Too loud or flashing</option>
+<option>Something else</option>
+</select>
+<label for="ad">What was it for? (app, brand or website)</label>
+<input id="ad" type="text" autocomplete="off">
+<label for="when">When, and in which country?</label>
+<input id="when" type="text" autocomplete="off">
+<label for="more">Anything else?</label>
+<textarea id="more"></textarea>
+<button class="go" type="submit">Write the email</button>
+<button class="go two" type="button" id="copy">Copy the text instead</button>
+</form>
+<p role="status" id="said" style="margin-top:12px"></p>
+
+<h2>What happens next</h2>
+<ul>
+<li>The button opens your mail app with your answers filled in. <strong>Please add a screenshot of the ad if you have one:</strong> it is the best way for us to find it. Nothing is sent until you send the email.</li>
+<li>No mail app? Write to <a href="mailto:nguyencongdanh2410@gmail.com">nguyencongdanh2410@gmail.com</a> from anywhere.</li>
+<li>You can also report many ads straight to Google: tap the small AdChoices symbol or the ⋮ in the corner of the ad.</li>
+</ul>
+<p>We use your email only to deal with your report. See our <a href="../../privacy-policy/cluster-pop/">Privacy Policy</a>.</p>
+<script>
+(function () {
+  var to = 'nguyencongdanh2410@gmail.com', at = function (id) { return document.getElementById(id); };
+  function text() {
+    return ['Where: ' + at('where').value, 'Problem: ' + at('what').value, 'Ad for: ' + at('ad').value,
+      'When, country: ' + at('when').value, 'More: ' + at('more').value, '', '(Please add a screenshot of the ad here if you have one.)'].join('\r\n');
+  }
+  at('f').onsubmit = function (e) {
+    e.preventDefault();
+    location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Cluster Pop: a bad ad') + '&body=' + encodeURIComponent(text());
+  };
+  at('copy').onclick = function () {
+    var say = function (s) { at('said').textContent = s; };
+    if (!navigator.clipboard) return say('Copying is not possible here. Please write to ' + to + '.');
+    navigator.clipboard.writeText(text()).then(function () { say('Copied. Send it to ' + to + '.'); },
+      function () { say('Copying did not work. Please write to ' + to + '.'); });
+  };
+})();
+</script>
+</main>
+</body>
+</html>
